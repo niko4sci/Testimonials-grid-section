@@ -1,0 +1,134 @@
+:root {
+  /* Colors from style-guide.md */
+  --purple: hsl(263, 55%, 52%);
+  --grey-blue: hsl(217, 19%, 35%);
+  --dark-blue: hsl(219, 29%, 14%);
+  --white: hsl(0, 0%, 100%);
+  --grey-100: hsl(214, 17%, 92%);
+  --grey-200: hsl(0, 0%, 81%);
+  --grey-400: hsl(224, 10%, 45%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-size: 13px;
+  background-color: var(--grey-100);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+/* Grid Layout */
+.testimonial-grid {
+  display: grid;
+  gap: 24px;
+  max-width: 1110px;
+  width: 100%;
+}
+
+/* Mobile First - Single Column */
+.testimonial-grid {
+  grid-template-columns: 1fr;
+}
+
+/* Desktop - 4 Columns */
+@media (min-width: 1000px) {
+  .testimonial-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas: 
+      "daniel daniel jonathan kira"
+      "jeanette patrick patrick kira";
+  }
+
+  .card:nth-child(1) { grid-area: daniel; }
+  .card:nth-child(2) { grid-area: jonathan; }
+  .card:nth-child(3) { grid-area: jeanette; }
+  .card:nth-child(4) { grid-area: patrick; }
+  .card:nth-child(5) { grid-area: kira; }
+}
+
+/* Card Styles */
+.card {
+  padding: 26px 32px;
+  border-radius: 8px;
+  box-shadow: 40px 60px 50px -10px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.card--purple { background-color: var(--purple); color: var(--white); }
+.card--grey-blue { background-color: var(--grey-blue); color: var(--white); }
+.card--dark-blue { background-color: var(--dark-blue); color: var(--white); }
+.card--white { background-color: var(--white); color: var(--grey-blue); }
+
+/* Decoration - Quote Icon for Daniel's card */
+.card--quotation::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 15%;
+  width: 104px;
+  height: 102px;
+  background-image: url('./images/bg-pattern-quotation.svg');
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+/* Header */
+.card__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.card__img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.card--white .card__img {
+  border-color: var(--grey-200);
+}
+
+.card__name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card__status {
+  opacity: 0.5;
+}
+
+/* Typography */
+.card__lead {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.card__quote {
+  font-weight: 500;
+  line-height: 1.5;
+  opacity: 0.7;
+}
+
+.attribution {
+  margin-top: 20px;
+  font-size: 11px;
+}
